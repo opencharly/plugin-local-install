@@ -1,3 +1,23 @@
 # plugin-local-install
 
-This branch only lets the org create `main`.
+The command `charly local-install`: installs the OS packages the plugins need and this host lacks.
+
+## What it provides
+
+- `subcommand:local_install`: the one command of charly that installs packages on this host.
+
+## Use it
+
+```console
+$ charly local-install --local-install
+Summary: 1 OS packages installed
+```
+
+Without `--local-install` it installs only on a host whose local document says `local_install: true`.
+`charly doctor` names the packages and installs nothing.
+
+## OpenCharly
+
+- Documentation: https://opencharly.ai
+- Development happens in the [opencharly/opencharly](https://github.com/opencharly/opencharly) umbrella: its README is the development setup, its `AGENTS.md` is the rulebook.
+- Issues: file them in this repository, through the org issue form.

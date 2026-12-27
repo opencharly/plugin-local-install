@@ -1,0 +1,16 @@
+repo: opencharly/plugin-local-install
+
+plugin-local-install:
+    description: "The command `local-install`: installs the OS packages the plugins need and this host lacks."
+    module: github.com/opencharly/plugin-local-install
+    provide:
+        subcommand: {local_install: {}}
+    need:
+        host: {local_document: {}, plugin_package: {}}
+
+charly-local-install-skill:
+    skill:
+        description: Install the OS packages the plugins need, with `charly local-install`.
+        location: .agents/skills/charly-local-install/SKILL.md
+        family: core
+        owner: plugin-local-install
