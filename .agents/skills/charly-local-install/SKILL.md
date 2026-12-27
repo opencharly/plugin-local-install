@@ -1,22 +1,36 @@
 ---
 name: charly-local-install
 description: |-
-  Install the OS packages that charly's plugins need and this host lacks, with `charly local-install`. Use when a command fails for a missing program, or `charly doctor` names packages this host lacks.
+  Install the OS packages that charly's plugins need and this host lacks, with `charly local-install`. Use when `charly doctor` names packages this host lacks, or a charly command fails for a program that one of them brings.
 ---
 
 # charly local-install
 
 ```bash
 charly doctor                              # what this host lacks; installs nothing
-charly local-install --local-install       # install it, this once
-charly local-install                       # install it, on a host whose local document says `local_install: true`
+charly local-install --local-install       # install it, in this call only
+charly local-install                       # install it, on a host that allows installs
 ```
 
-It installs the packages with `pacman`, `apt-get` or `dnf`, as root, or through `sudo` for any other user. Without a
-switch it refuses: charly installs nothing on a host whose keeper has not allowed it.
+It installs what `charly doctor` names, and nothing else: a program no plugin asks for is yours to install. It takes no
+package names and does not ask again before it installs.
+
+**Who allows it.** The person who runs the host decides whether charly may install on it. For one call that is the
+option `--local-install`. For every call it is this line at the top level of the host's local document,
+`~/.config/charly/charly.yml`:
+
+```yaml
+local_install: true
+```
+
+With neither, the command refuses and changes nothing.
+
+**How it installs.** It runs `pacman`, `apt-get` or `dnf`, as root, or through `sudo` for any other user; `sudo` may ask
+for a password. When nothing is missing it runs none of them and ends with 0.
 
 | Error | What to do |
 |---|---|
-| `this host allows no install` | ask the host's keeper; `--local-install` allows one call |
-| `<command> ended with status <n>` | the package manager refused; what it printed is above. An unknown package is often an old index: update it with the host's package manager, then try again |
+| `this host allows no install` | ask who runs the host, then use one of the two ways above |
+| `<command> ended with status <n>` | `sudo` or the package manager refused, and printed why above. A package it does not find is often an old index: run `pacman -Syu`, `apt-get update` or `dnf makecache` as root, then try again |
+| `database file for '…' does not exist` | this host has never fetched the index of `pacman`: run `pacman -Syu` as root, then try again |
 | `no package manager of the system "…" is known` | install what `charly doctor` names with the host's own tool |

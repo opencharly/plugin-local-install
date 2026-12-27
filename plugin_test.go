@@ -91,15 +91,15 @@ func TestItRefusesWhileTheSwitchIsOff(t *testing.T) {
 		"":                               refused,
 		"local_install: false\n":         refused,
 		"web: {local_install: true}\n":   refused,
-		"local_install: true\n":          "Summary: 0 OS packages installed\n",
+		"local_install: true\n":          "Summary: OS packages installed: 0\n",
 		"local_install: [\n":             "the local document: yaml",
-		"local_install: true\nweb: {}\n": "Summary: 0 OS packages installed\n",
+		"local_install: true\nweb: {}\n": "Summary: OS packages installed: 0\n",
 	} {
 		if got := said(t, core{document: document, packages: `["bash"]`}, `{}`, "text"); !strings.Contains(got, want) {
 			t.Errorf("%q: %s, want %s", document, got, want)
 		}
 	}
-	if got := said(t, core{document: "", packages: `["bash"]`}, `{"local_install":true}`, "text"); got != "Summary: 0 OS packages installed\n" {
+	if got := said(t, core{document: "", packages: `["bash"]`}, `{"local_install":true}`, "text"); got != "Summary: OS packages installed: 0\n" {
 		t.Errorf("with --local-install: %s", got)
 	}
 	if got := said(t, core{document: "local_install: true\n", packages: `[]`}, `{}`, "json"); got != `{"installed":[]}`+"\n" {

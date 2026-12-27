@@ -49,7 +49,7 @@ func run(ctx context.Context, c sdk.Command, a params.LocalInstallArgument) erro
 			Installed []spec.OsPackage `json:"installed"`
 		}{append([]spec.OsPackage{}, missing...)})
 	}
-	_, err = fmt.Fprintf(c.Stdout, "Summary: %d OS packages installed\n", len(missing))
+	_, err = fmt.Fprintf(c.Stdout, "Summary: OS packages installed: %d\n", len(missing))
 	return err
 }
 

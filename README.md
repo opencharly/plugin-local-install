@@ -4,17 +4,18 @@ The command `charly local-install`: installs the OS packages the plugins need an
 
 ## What it provides
 
-- `subcommand:local_install`: the one command of charly that installs packages on this host.
+- `subcommand:local_install`, which is typed `charly local-install`: the one command of charly that installs packages on
+  this host.
 
 ## Use it
 
 ```console
 $ charly local-install --local-install
-Summary: 1 OS packages installed
+Summary: OS packages installed: 1
 ```
 
-Without `--local-install` it installs only on a host whose local document says `local_install: true`.
-`charly doctor` names the packages and installs nothing.
+Without the option it installs only on a host whose local document, `~/.config/charly/charly.yml`, says
+`local_install: true`. `charly doctor` names the packages and installs nothing.
 
 ## OpenCharly
 
