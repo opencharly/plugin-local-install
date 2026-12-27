@@ -14,8 +14,8 @@ $ charly local-install --local-install
 Summary: OS packages installed: 1
 ```
 
-Without the option it installs only on a host whose local document, `~/.config/charly/charly.yml`, says
-`local_install: true`. `charly doctor` names the packages and installs nothing.
+The option `--local-install` allows the install for this one call. Without it the command refuses, unless the host's
+local document, `~/.config/charly/charly.yml`, says `local_install: true`. `charly doctor` names the packages and installs nothing.
 
 ## OpenCharly
 
